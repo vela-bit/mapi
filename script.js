@@ -18,5 +18,23 @@ const mapa = new maplibregl.Map({
   zoom: 10,
 });
 mapa.on("load", () => {
-  // aquí va todo lo que agregue datos al mapa
+  mapa.addSource("comunas", { type: "geojson", data: "Datos/comunas.geojson" });
+  mapa.addLayer({
+    id: "relleno-comunas",
+    type: "fill",
+    source: "comunas",
+    paint: {
+      "fill-color": "#ffffff",
+      "fill-opacity": 0.1,
+    },
+  });
+  mapa.addLayer({
+    id: "fronteras-comunas",
+    type: "line",
+    source: "comunas",
+    paint: {
+      "line-color": "#ffffff",
+      "line-width": 1.5,
+    },
+  });
 });
