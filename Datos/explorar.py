@@ -1,4 +1,40 @@
 import osmnx as ox
 
-comuna = ox.geocode_to_gdf("Ñuñoa, Chile")
-print(comuna)
+nombres_comunas = [
+    "Cerrillos, Chile",
+    "Cerro Navia, Chile",
+    "Conchalí, Chile",
+    "El Bosque, Chile",
+    "Estación Central, Chile",
+    "Huechuraba, Chile",
+    "Independencia, Chile",
+    "La Cisterna, Chile",
+    "La Florida, Chile",
+    "La Granja, Chile",
+    "La Pintana, Chile",
+    "La Reina, Chile",
+    "Las Condes, Chile",
+    "Lo Barnechea, Chile",
+    "Lo Espejo, Chile",
+    "Lo Prado, Chile",
+    "Macul, Chile",
+    "Maipú, Chile",
+    "Ñuñoa, Chile",
+    "Pedro Aguirre Cerda, Chile",
+    "Peñalolén, Chile",
+    "Providencia, Chile",
+    "Pudahuel, Chile",
+    "Quilicura, Chile",
+    "Quinta Normal, Chile",
+    "Recoleta, Chile",
+    "Renca, Chile",
+    "San Joaquín, Chile",
+    "San Miguel, Chile",
+    "San Ramón, Chile",
+    "Santiago, Chile",
+    "Vitacura, Chile",
+    "Puente Alto, Chile",
+    "San Bernardo, Chile",
+]
+comunas = ox.geocode_to_gdf(nombres_comunas)
+comunas.to_file("Datos/comunas.geojson", driver="GeoJSON")

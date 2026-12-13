@@ -17,3 +17,6 @@ const mapa = new maplibregl.Map({
   center: [-70.65, -33.45],
   zoom: 10,
 });
+mapa.on("load", () => {
+  // aquí va todo lo que agregue datos al mapa
+});
