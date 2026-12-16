@@ -1,3 +1,4 @@
+const nombreComuna = document.querySelector(".nombre-comuna");
 const mapa = new maplibregl.Map({
   container: "mapa",
   style: {
@@ -29,6 +30,16 @@ mapa.on("load", () => {
     },
   });
   mapa.addLayer({
+    id: "resaltado-comunas",
+    type: "fill",
+    source: "comunas",
+    filter: ["==", ["get", "name"], ""],
+    paint: {
+      "fill-color": "#ffffff",
+      "fill-opacity": 0.4,
+    },
+  });
+  mapa.addLayer({
     id: "fronteras-comunas",
     type: "line",
     source: "comunas",
@@ -36,5 +47,15 @@ mapa.on("load", () => {
       "line-color": "#ffffff",
       "line-width": 1.5,
     },
+  });
+  mapa.on("mousemove", "relleno-comunas", (e) => {
+    const comuna = e.features[0];
+    const nombre = comuna.properties.name;
+    nombreComuna.textContent = nombre;
+    mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], nombre]);
+  });
+  mapa.on("mouseleave", "relleno-comunas", (e) => {
+    nombreComuna.textContent = "";
+    mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], ""]);
   });
 });
