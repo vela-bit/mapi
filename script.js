@@ -3,6 +3,8 @@ const listaDatos = document.querySelector(".datos");
 const areaComuna = document.querySelector(".area-comuna");
 const nombreComuna = document.querySelector(".nombre-comuna");
 const botonVolver = document.querySelector(".boton-volver");
+const tituloMapa = document.querySelector(".titulo-mapa");
+
 const mapa = new maplibregl.Map({
   container: "mapa",
   style: {
@@ -67,12 +69,14 @@ mapa.on("load", () => {
     const nombre = comuna.properties.name;
     if (comunaSeleccionada === null) {
       nombreComuna.textContent = nombre;
+      tituloMapa.textContent = nombre;
     }
     mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], nombre]);
   });
   mapa.on("mouseleave", "relleno-comunas", (e) => {
     if (comunaSeleccionada === null) {
       nombreComuna.textContent = "Santiago, Chile";
+      tituloMapa.textContent = "Santiago";
     }
     mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], ""]);
   });
@@ -83,6 +87,7 @@ mapa.on("load", () => {
     const nombre = comuna.properties.name;
     nombreComuna.textContent = nombre;
     const propiedadesComuna = comuna.properties;
+    tituloMapa.textContent = nombre;
     mapa.setFilter("seleccion-comunas", ["==", ["get", "name"], nombre]);
     mapa.fitBounds(
       [
@@ -98,6 +103,7 @@ botonVolver.addEventListener("click", () => {
   comunaSeleccionada = null;
   nombreComuna.textContent = "Santiago, Chile";
   listaDatos.classList.add("oculto");
+  tituloMapa.textContent = "Santiago";
   mapa.setFilter("seleccion-comunas", ["==", ["get", "name"], ""]);
   mapa.flyTo({ center: [-70.65, -33.45], zoom: 10 });
 });
