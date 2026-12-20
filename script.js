@@ -1,4 +1,8 @@
+let comunaSeleccionada = null;
+const listaDatos = document.querySelector(".datos");
+const areaComuna = document.querySelector(".area-comuna");
 const nombreComuna = document.querySelector(".nombre-comuna");
+const botonVolver = document.querySelector(".boton-volver");
 const mapa = new maplibregl.Map({
   container: "mapa",
   style: {
@@ -40,6 +44,16 @@ mapa.on("load", () => {
     },
   });
   mapa.addLayer({
+    id: "seleccion-comunas",
+    type: "fill",
+    source: "comunas",
+    filter: ["==", ["get", "name"], ""],
+    paint: {
+      "fill-color": "#ffffff",
+      "fill-opacity": 0.55,
+    },
+  });
+  mapa.addLayer({
     id: "fronteras-comunas",
     type: "line",
     source: "comunas",
@@ -51,11 +65,39 @@ mapa.on("load", () => {
   mapa.on("mousemove", "relleno-comunas", (e) => {
     const comuna = e.features[0];
     const nombre = comuna.properties.name;
-    nombreComuna.textContent = nombre;
+    if (comunaSeleccionada === null) {
+      nombreComuna.textContent = nombre;
+    }
     mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], nombre]);
   });
   mapa.on("mouseleave", "relleno-comunas", (e) => {
-    nombreComuna.textContent = "";
+    if (comunaSeleccionada === null) {
+      nombreComuna.textContent = "Santiago, Chile";
+    }
     mapa.setFilter("resaltado-comunas", ["==", ["get", "name"], ""]);
   });
+  mapa.on("click", "relleno-comunas", (e) => {
+    listaDatos.classList.remove("oculto");
+    const comuna = e.features[0];
+    comunaSeleccionada = comuna;
+    const nombre = comuna.properties.name;
+    nombreComuna.textContent = nombre;
+    const propiedadesComuna = comuna.properties;
+    mapa.setFilter("seleccion-comunas", ["==", ["get", "name"], nombre]);
+    mapa.fitBounds(
+      [
+        [propiedadesComuna.minx, propiedadesComuna.miny],
+        [propiedadesComuna.maxx, propiedadesComuna.maxy],
+      ],
+      { padding: 40 },
+    );
+    areaComuna.textContent = `${propiedadesComuna.area_km2} km2`;
+  });
+});
+botonVolver.addEventListener("click", () => {
+  comunaSeleccionada = null;
+  nombreComuna.textContent = "Santiago, Chile";
+  listaDatos.classList.add("oculto");
+  mapa.setFilter("seleccion-comunas", ["==", ["get", "name"], ""]);
+  mapa.flyTo({ center: [-70.65, -33.45], zoom: 10 });
 });

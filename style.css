@@ -1,5 +1,4 @@
 .panel {
-  display: flex;
   width: 320px;
 }
 body {
@@ -11,4 +10,12 @@ body {
 }
 #mapa {
   flex: 1;
+}
+.oculto {
+  display: none;
+}
+.boton-volver {
+  width: 32px;
+  height: 32px;
+  padding: 0;
 }

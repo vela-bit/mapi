@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>Mapa</title>
+    <title>Mapi</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css"
@@ -12,7 +12,11 @@
   </head>
   <body>
     <div class="panel">
-      <p class="nombre-comuna"></p>
+      <button class="boton-volver">←</button>
+      <p class="nombre-comuna">Santiago, Chile</p>
+      <ul class="datos oculto">
+        <li>Área: <span class="area-comuna"></span></li>
+      </ul>
     </div>
     <div id="mapa"></div>
     <script src="script.js"></script>

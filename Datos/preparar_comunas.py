@@ -11,4 +11,3 @@ comunas["maxx"] = limites["maxx"]
 comunas["maxy"] = limites["maxy"]
 comunas = comunas[["name", "area_km2", "minx", "miny", "maxx", "maxy", "geometry"]]
 comunas.to_file("Datos/comunas.geojson", driver="GeoJSON")
-print(comunas)
